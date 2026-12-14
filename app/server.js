@@ -4,8 +4,7 @@ import cors from 'cors';
 import mongoose from "mongoose";
 mongoose.set('strictQuery', false);
 import { ApolloServer } from '@apollo/server';
-// import { expressMiddleware } from '@apollo/server/express'
-import { expressMiddleware } from '@as-integrations/express4';
+import { expressMiddleware } from '@as-integrations/express5';
 import typeDefs from '../typeDefs/typeDefs.js';
 import resolvers from '../resolvers/resolvers.js';
 import {router as userRoutes} from '../routes/userRoutes.js';

@@ -1,48 +1,212 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cliente GraphQL</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --border: #dbe3ee;
+      --danger: #b91c1c;
+      --ok: #166534;
+      --chip: #eef4ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 32px auto;
+      padding: 0 20px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+    }
+    .subtitle {
+      margin: 0 0 20px;
+      color: var(--muted);
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    button {
+      border: 1px solid #c7d7f5;
+      background: #f8fbff;
+      color: #1e40af;
+      padding: 9px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all .15s ease;
+    }
+    button:hover {
+      background: #edf4ff;
+      border-color: #9fbaf0;
+      transform: translateY(-1px);
+    }
+    .status {
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .status.ok { color: var(--ok); background: #f0fdf4; border-color: #bbf7d0; }
+    .status.error { color: var(--danger); background: #fef2f2; border-color: #fecaca; }
+    .resultado { min-height: 60px; }
+    .empty { color: var(--muted); padding: 10px 2px; }
+    .section { margin-bottom: 18px; }
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: #fff;
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      color: #111827;
+    }
+    .kv {
+      display: flex;
+      gap: 8px;
+      padding: 4px 0;
+      align-items: baseline;
+      flex-wrap: wrap;
+    }
+    .k {
+      color: var(--muted);
+      font-size: 13px;
+      min-width: 90px;
+    }
+    .v {
+      color: var(--text);
+      font-weight: 500;
+      word-break: break-word;
+    }
+    .inline-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fcfdff;
+      margin-bottom: 8px;
+    }
+    .inline-item { display: inline-flex; gap: 6px; align-items: baseline; }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--chip);
+      color: #1e40af;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      background: #f8fafc;
+      font-size: 13px;
+    }
+    .nested { margin-top: 10px; padding-left: 10px; border-left: 3px solid #e5edf8; }
+    .muted { color: var(--muted); }
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 13px;
+    }
+  </style>
 </head>
 <body>
+  <div class="container">
+    <h1>Cliente GraphQL</h1>
+    <p class="subtitle">Prueba las operaciones del API y visualiza la respuesta de forma clara.</p>
 
-  <h1>Cliente GraphQL</h1>
+    <div class="panel">
+      <div class="actions">
+        <button onclick="obtenerPersonas()">Obtener personas</button>
+        <button onclick="obtenerPersonaPorId()">Obtener persona por ID</button>
+        <button onclick="agregarPersona()">Agregar persona</button>
+        <button onclick="actualizarPersona()">Actualizar persona</button>
+        <button onclick="eliminarPersona()">Eliminar persona</button>
+        <button onclick="agregarComentario()">Agregar comentario</button>
+        <button onclick="mostrarComentariosAgrupados()">Mostrar comentarios</button>
+        <button onclick="mostrarComentariosAgrupadosPorId()">Comentarios por ID</button>
+      </div>
 
-  <button onclick="obtenerPersonas()">Obtener Personas</button>
-  <button onclick="obtenerPersonaPorId()">Obtener Persona por ID</button>
-  <button onclick="agregarPersona()">Agregar Persona</button>
-  <button onclick="eliminarPersona()">Eliminar Persona</button>
-  <button onclick="actualizarPersona()">Actualizar Persona</button>
-  <button onclick="mostrarComentariosAgrupados()">Mostrar Comentarios</button>
-  <button onclick="agregarComentario()">Agregar Comentario</button>
-  <button onclick="mostrarComentariosAgrupadosPorId()">Mostrar Comentarios por ID</button>
-
-  <div id="resultado"></div>
+      <div id="status" class="status">Listo para realizar una consulta.</div>
+      <div id="resultado" class="resultado"><div class="empty">La respuesta aparecerá aquí.</div></div>
+    </div>
+  </div>
 
   <script>
+    const endpoint = 'http://localhost:9090/graphql';
+
     const enviarConsulta = async (query, variables = {}) => {
       try {
-        const response = await fetch('http://localhost:9090/graphql', {
+        const response = await fetch(endpoint, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            query,
-            variables,
-          }),
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query, variables }),
         });
-
-        const data = await response.json();
-        return data;
+        return await response.json();
       } catch (error) {
         console.error('Error al enviar la consulta GraphQL:', error);
         return { errors: [{ message: 'Error al enviar la consulta GraphQL' }] };
       }
     };
-
-
 
     const obtenerPersonas = async () => {
       const query = `
@@ -53,16 +217,13 @@
           }
         }
       `;
-
-      const data = await enviarConsulta(query);
-      mostrarResultado(data);
+      mostrarCargando('Obteniendo personas...');
+      mostrarResultado(await enviarConsulta(query), 'Personas');
     };
 
-
-
     const obtenerPersonaPorId = async () => {
-      const pid = parseInt(prompt('Ingrese el ID de la persona:'));
-      console.log(pid);
+      const pid = parseInt(prompt('Ingrese el ID de la persona:'), 10);
+      if (Number.isNaN(pid)) return;
       const query = `
         query($pid: Int!) {
           persona(pid: $pid) {
@@ -72,18 +233,15 @@
           }
         }
       `;
-
-      const variables = { pid };
-      const data = await enviarConsulta(query, variables);
-      mostrarResultado(data);
+      mostrarCargando('Obteniendo persona...');
+      mostrarResultado(await enviarConsulta(query, { pid }), 'Persona por ID');
     };
 
-
-
     const agregarPersona = async () => {
-      const id = parseInt(prompt('Ingrese el ID de la persona:'));
+      const id = parseInt(prompt('Ingrese el ID de la persona:'), 10);
       const nombre = prompt('Ingrese el nombre de la persona:');
-      const edad = parseInt(prompt('Ingrese la edad de la persona:'));
+      const edad = parseInt(prompt('Ingrese la edad de la persona:'), 10);
+      if (Number.isNaN(id) || !nombre || Number.isNaN(edad)) return;
       const query = `
         mutation($id: Int!, $nombre: String!, $edad: Int!) {
           agregarPersona(id: $id, nombre: $nombre, edad: $edad) {
@@ -93,33 +251,27 @@
           }
         }
       `;
-
-      const variables = { id, nombre, edad };
-      const data = await enviarConsulta(query, variables);
-      mostrarResultado(data);
+      mostrarCargando('Agregando persona...');
+      mostrarResultado(await enviarConsulta(query, { id, nombre, edad }), 'Persona agregada');
     };
 
-
-
     const eliminarPersona = async () => {
-      const id = parseInt(prompt('Ingrese el ID de la persona a eliminar:'));
+      const id = parseInt(prompt('Ingrese el ID de la persona a eliminar:'), 10);
+      if (Number.isNaN(id)) return;
       const query = `
         mutation($id: Int!) {
           eliminarPersona(id: $id)
         }
       `;
-
-      const variables = { id };
-      const data = await enviarConsulta(query, variables);
-      mostrarResultado(data);
+      mostrarCargando('Eliminando persona...');
+      mostrarResultado(await enviarConsulta(query, { id }), 'Eliminar persona');
     };
 
-
-
     const actualizarPersona = async () => {
-      const id = parseInt(prompt('Ingrese el ID de la persona a actualizar:'));
+      const id = parseInt(prompt('Ingrese el ID de la persona a actualizar:'), 10);
       const nombre = prompt('Ingrese el nuevo nombre de la persona:');
-      const edad = parseInt(prompt('Ingrese la nueva edad de la persona:'));
+      const edad = parseInt(prompt('Ingrese la nueva edad de la persona:'), 10);
+      if (Number.isNaN(id)) return;
       const query = `
         mutation($id: Int!, $nombre: String, $edad: Int) {
           actualizarPersona(id: $id, nombre: $nombre, edad: $edad) {
@@ -129,18 +281,17 @@
           }
         }
       `;
-
-      const variables = { id, nombre, edad };
-      const data = await enviarConsulta(query, variables);
-      mostrarResultado(data);
+      const variables = { id };
+      if (nombre) variables.nombre = nombre;
+      if (!Number.isNaN(edad)) variables.edad = edad;
+      mostrarCargando('Actualizando persona...');
+      mostrarResultado(await enviarConsulta(query, variables), 'Persona actualizada');
     };
 
-
-
     const agregarComentario = async () => {
-      const idU = parseInt(prompt('Ingrese el ID de la persona que:'));
+      const idU = parseInt(prompt('Ingrese el ID de la persona:'), 10);
       const comment = prompt('Ingrese el comentario:');
-      
+      if (Number.isNaN(idU) || !comment) return;
       const query = `
         mutation($idU: Int!, $comment: String!) {
           agregarComentario(idU: $idU, comment: $comment) {
@@ -149,38 +300,34 @@
           }
         }
       `;
-
-      const variables = { idU, comment };
-      const data = await enviarConsulta(query, variables);
-      mostrarResultado(data);
+      mostrarCargando('Agregando comentario...');
+      mostrarResultado(await enviarConsulta(query, { idU, comment }), 'Comentario agregado');
     };
-
-
 
     const mostrarComentariosAgrupados = async () => {
       const query = `
-        query  {
-            comentariosAsignados {
-              _id  # Nombre del usuario agrupado
-              comentarios {
-                idU
-                comment
-                timestamp 
-              }
+        query {
+          comentariosAsignados {
+            _id
+            comentarios {
+              idU
+              comment
+              timestamp
             }
           }
+        }
       `;
-      const data = await enviarConsulta(query);
-      mostrarResultado(data);
+      mostrarCargando('Obteniendo comentarios...');
+      mostrarResultado(await enviarConsulta(query), 'Comentarios agrupados');
     };
 
-
     const mostrarComentariosAgrupadosPorId = async () => {
-      const pid = parseInt(prompt('Ingrese el ID de la persona a buscar comentarios:'));
+      const pid = parseInt(prompt('Ingrese el ID de la persona a buscar comentarios:'), 10);
+      if (Number.isNaN(pid)) return;
       const query = `
         query($pid: Int!) {
           comentariosAsignadosA(id: $pid) {
-            _id  # Nombre del usuario agrupado
+            _id
             comentarios {
               comment
               timestamp
@@ -188,24 +335,175 @@
           }
         }
       `;
-      
-      const variables = { pid };
-      const data = await enviarConsulta(query, variables);
-      mostrarResultado(data);
+      mostrarCargando('Obteniendo comentarios...');
+      mostrarResultado(await enviarConsulta(query, { pid }), 'Comentarios por persona');
     };
 
+    const mostrarCargando = (msg) => {
+      const status = document.getElementById('status');
+      status.className = 'status';
+      status.textContent = msg;
+    };
 
+    const escapar = (valor) => String(valor)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
 
-    const mostrarResultado = (data) => {
+    const formatearValor = (valor) => {
+      if (valor === null || valor === undefined) return '<span class="muted">—</span>';
+      if (typeof valor === 'boolean') return valor ? 'Sí' : 'No';
+      if (typeof valor === 'object') return renderValor(valor);
+      return escapar(valor);
+    };
+
+    const esObjetoPlano = (v) => v && typeof v === 'object' && !Array.isArray(v);
+    const esArrayDeObjetos = (v) => Array.isArray(v) && v.length > 0 && v.every(esObjetoPlano);
+    const esArraySimple = (v) => Array.isArray(v) && v.every(item => item === null || ['string', 'number', 'boolean'].includes(typeof item));
+
+    const renderObjetoInline = (obj) => {
+      const entries = Object.entries(obj);
+      if (entries.length === 0) return '<span class="muted">Sin datos</span>';
+      return `
+        <div class="inline-list">
+          ${entries.map(([k, v]) => `
+            <span class="inline-item">
+              <span class="k">${escapar(k)}:</span>
+              <span class="v">${formatearValor(v)}</span>
+            </span>
+          `).join('')}
+        </div>
+      `;
+    };
+
+    const renderObjetoCard = (obj, titulo) => {
+      const entries = Object.entries(obj);
+      return `
+        <div class="card">
+          ${titulo ? `<h3>${escapar(titulo)}</h3>` : ''}
+          ${entries.map(([k, v]) => {
+            if (Array.isArray(v) || esObjetoPlano(v)) {
+              return `
+                <div class="kv" style="flex-direction:column;align-items:flex-start;">
+                  <span class="k">${escapar(k)}</span>
+                  <div class="v" style="width:100%;">${renderValor(v)}</div>
+                </div>
+              `;
+            }
+            return `
+              <div class="kv">
+                <span class="k">${escapar(k)}:</span>
+                <span class="v">${formatearValor(v)}</span>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    };
+
+    const renderTabla = (items) => {
+      const columnas = [...new Set(items.flatMap(item => Object.keys(item)))];
+      return `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>${columnas.map(c => `<th>${escapar(c)}</th>`).join('')}</tr>
+            </thead>
+            <tbody>
+              ${items.map(item => `
+                <tr>
+                  ${columnas.map(c => `<td>${formatearValor(item[c])}</td>`).join('')}
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    };
+
+    const esGrupoComentarios = (v) => esObjetoPlano(v)
+      && Object.prototype.hasOwnProperty.call(v, '_id')
+      && Array.isArray(v.comentarios);
+
+    const renderGrupoComentarios = (grupo) => {
+      const usuario = grupo._id ?? 'Sin usuario';
+      const comentarios = Array.isArray(grupo.comentarios) ? grupo.comentarios : [];
+      return `
+        <div class="card">
+          <div class="kv" style="margin-bottom:10px;">
+            <span class="k">Usuario:</span>
+            <span class="v">${escapar(usuario)}</span>
+          </div>
+          <div class="section-title" style="margin-bottom:8px;">Comentarios</div>
+          ${comentarios.length
+            ? renderTabla(comentarios)
+            : '<div class="muted">Sin comentarios.</div>'}
+        </div>
+      `;
+    };
+
+    const renderValor = (valor) => {
+      if (valor === null || valor === undefined) return '<span class="muted">—</span>';
+      if (esArrayDeObjetos(valor)) {
+        if (valor.every(esGrupoComentarios)) {
+          return `<div class="cards">${valor.map(renderGrupoComentarios).join('')}</div>`;
+        }
+        const plana = valor.every(item => Object.values(item).every(v => v === null || ['string', 'number', 'boolean'].includes(typeof v)));
+        if (plana) return renderTabla(valor);
+        return `<div class="cards">${valor.map((item, i) => renderObjetoCard(item, `Elemento ${i + 1}`)).join('')}</div>`;
+      }
+      if (esArraySimple(valor)) {
+        return `<div class="inline-list">${valor.map(v => `<span class="pill">${escapar(v)}</span>`).join('')}</div>`;
+      }
+      if (Array.isArray(valor)) {
+        return `<div class="nested">${valor.map(v => `<div style="margin-bottom:8px;">${renderValor(v)}</div>`).join('')}</div>`;
+      }
+      if (esObjetoPlano(valor)) {
+        if (esGrupoComentarios(valor)) return renderGrupoComentarios(valor);
+        const entries = Object.entries(valor);
+        const simple = entries.every(([, v]) => v === null || ['string', 'number', 'boolean'].includes(typeof v));
+        if (simple) return renderObjetoInline(valor);
+        return renderObjetoCard(valor);
+      }
+      return `<span class="v">${escapar(valor)}</span>`;
+    };
+
+    const mostrarResultado = (data, operacion = 'Resultado') => {
+      const status = document.getElementById('status');
       const resultadoDiv = document.getElementById('resultado');
 
       if (data.errors) {
-        resultadoDiv.innerHTML = `Error: ${JSON.stringify(data.errors, null, 2)}`;
-      } else {
-        resultadoDiv.innerHTML = JSON.stringify(data.data, null, 2);
+        status.className = 'status error';
+        status.textContent = `Error en la operación: ${operacion}`;
+        resultadoDiv.innerHTML = `
+          <div class="section">
+            <p class="section-title">Detalles del error</p>
+            ${renderValor(data.errors)}
+          </div>
+        `;
+        return;
       }
+
+      status.className = 'status ok';
+      status.textContent = `Operación completada: ${operacion}`;
+
+      const payload = data && data.data ? data.data : data;
+      const entries = esObjetoPlano(payload) ? Object.entries(payload) : [['respuesta', payload]];
+
+      if (entries.length === 0) {
+        resultadoDiv.innerHTML = '<div class="empty">Sin datos en la respuesta.</div>';
+        return;
+      }
+
+      resultadoDiv.innerHTML = entries.map(([key, value]) => `
+        <div class="section">
+          <p class="section-title">${escapar(key)}</p>
+          ${renderValor(value)}
+        </div>
+      `).join('');
     };
   </script>
-
 </body>
 </html>
