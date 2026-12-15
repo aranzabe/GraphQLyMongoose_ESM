@@ -19,10 +19,10 @@
     "graphql": "^17.1.0",
     "graphql-tag": "^2.13.0",
     "kleur": "^4.1.5",
-    "nodemon": "^3.1.14",
-    "uuid": "^14.0.3",
     "mongodb": "^7.10.0",
-    "mongoose": "^9.13.4"
+    "mongoose": "^9.13.4",
+    "nodemon": "^3.1.14",
+    "uuid": "^14.0.3"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"
